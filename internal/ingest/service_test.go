@@ -153,6 +153,9 @@ func TestStatsSurviveAServiceRestart(t *testing.T) {
 		t.Fatalf("get stats: %v", err)
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("got %d, want 200", resp.StatusCode)
+	}
 	var got struct {
 		CallCount int64 `json:"call_count"`
 		Duration  int64 `json:"total_duration_sec"`
